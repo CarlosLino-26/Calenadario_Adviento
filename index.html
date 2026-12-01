@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario de Adviento ❤️</title>
+  <meta name="description" content="24 días de sorpresas, recuerdos y amor hasta Navidad." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C92418'/%3E%3Cpath d='M32 50s-16-9.8-16-22a9.5 9.5 0 0 1 16-6.9A9.5 9.5 0 0 1 48 28c0 12.2-16 22-16 22z' fill='%23F48999'/%3E%3C/svg%3E" />
+
+  <!-- Tipografías elegantes estilo vintage navideño + romántica -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Banner discreto solo visible en Modo Vista Previa (?vista=previa o ?fecha=...) -->
+  <div id="preview-banner" class="preview-banner" hidden>
+    <span id="preview-banner-text">Modo Vista Previa activo — Todos los días desbloqueados para probar</span>
+    <button id="exit-preview-btn" type="button" class="preview-exit-btn">Ver modo normal</button>
+  </div>
+
+  <!-- Lienzo de nieve y confeti -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Decoraciones geométricas de diamantes (fieles al diseño de referencia) -->
+  <div class="corner-diamonds top-right" aria-hidden="true">
+    <span class="diamond d-red"></span>
+    <span class="diamond d-pink-lg"></span>
+    <span class="diamond d-pink-sm"></span>
+  </div>
+  <div class="corner-diamonds bottom-left" aria-hidden="true">
+    <span class="diamond d-pink-lg"></span>
+    <span class="diamond d-red"></span>
+    <span class="diamond d-pink-sm"></span>
+  </div>
+
+  <main class="page-container">
+    <!-- Encabezado estilo póster Calendario de Adviento -->
+    <header class="calendar-header">
+      <div class="title-lockup">
+        <div class="title-row-1" id="header-line-1">Calendario</div>
+        <div class="title-row-2">
+          <span class="title-prefix" id="header-prefix">de</span>
+          <span class="title-main" id="header-line-2">Adviento</span>
+        </div>
+        <div class="title-year" id="header-year">2026</div>
+      </div>
+
+      <p class="header-subtitle" id="header-subtitle">
+        24 días de recuerdos, cartas y sorpresas hechas con todo mi amor para ti
+      </p>
+
+      <!-- Barra interactiva de progreso, cuenta regresiva y recuerdos -->
+      <section class="status-bar" aria-label="Progreso del calendario">
+        <div class="status-progress-group">
+          <div class="status-pills">
+            <span class="pill pill-progress" id="progress-text">0 / 24 abiertos</span>
+            <span class="pill pill-countdown" id="countdown-text">✨ ¡Día 1 disponible hoy!</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" id="progress-bar-track">
+            <div class="progress-fill" id="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="status-actions">
+          <button type="button" class="action-btn action-btn-primary" id="open-album-btn">
+            <span aria-hidden="true">💌</span>
+            <span>Mis Recuerdos</span>
+          </button>
+          <button type="button" class="action-btn icon-only-btn active" id="toggle-snow-btn" title="Activar o pausar nieve" aria-label="Activar o pausar nieve">
+            ❄️
+          </button>
+          <button type="button" class="action-btn icon-only-btn active" id="toggle-sound-btn" title="Activar o silenciar sonido navideño" aria-label="Activar o silenciar sonido navideño">
+            🔔
+          </button>
+        </div>
+      </section>
+    </header>
+
+    <!-- Cuadrícula de los 24 sellos postales navideños -->
+    <section class="calendar-grid-section" aria-label="Calendario de 24 días">
+      <div id="calendar-grid" class="calendar-grid"></div>
+    </section>
+
+    <!-- Pie de página romántico -->
+    <footer class="calendar-footer">
+      <p>Hecho con todo mi corazón para cada día hasta Navidad ♥</p>
+    </footer>
+  </main>
+
+  <!-- Toast flotante para días bloqueados o avisos -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Modal interactivo del regalo diario -->
+  <div id="gift-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card" id="modal-card">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Cerrar regalo">✕</button>
+
+      <div class="modal-header">
+        <div class="modal-day-badge" id="modal-day-badge">Día 1 • Diciembre</div>
+        <h2 class="modal-title" id="modal-title">Día 1</h2>
+      </div>
+
+      <!-- Pantalla de sobre/regalo antes de abrir por primera vez -->
+      <div id="unwrap-stage" class="unwrap-stage" hidden>
+        <div class="gift-envelope" id="gift-envelope">
+          <div class="envelope-seal">❤️</div>
+          <p class="envelope-label">Tienes un regalo esperando por ti</p>
+          <button type="button" class="unwrap-btn" id="unwrap-btn">Abrir sorpresa ✨</button>
+        </div>
+      </div>
+
+      <!-- Contenido del regalo (foto, galería, video, carta, frase, canción) -->
+      <div id="gift-content" class="gift-content"></div>
+
+      <!-- Navegación entre días desbloqueados + botón de corazón -->
+      <div class="modal-footer">
+        <button type="button" class="nav-day-btn" id="prev-day-btn">← Anterior</button>
+        <button type="button" class="love-btn" id="love-btn" title="Enviar corazones">
+          <span class="love-heart">❤️</span>
+          <span class="love-label">Me encantó</span>
+        </button>
+        <button type="button" class="nav-day-btn" id="next-day-btn">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Álbum "Mis Recuerdos" (ver todos los días anteriores juntos) -->
+  <div id="album-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="album-title" hidden>
+    <div class="modal-card album-card">
+      <button type="button" class="modal-close" id="album-close-btn" aria-label="Cerrar álbum">✕</button>
+      <div class="modal-header">
+        <div class="modal-day-badge">Álbum de Adviento</div>
+        <h2 class="modal-title" id="album-title">Nuestros Recuerdos ❤️</h2>
+        <p class="album-subtitle" id="album-subtitle">Aquí puedes volver a ver todos los regalitos de los días anteriores.</p>
+      </div>
+      <div id="album-grid" class="album-grid"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox para ver fotos en tamaño completo -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close-btn" aria-label="Cerrar imagen">✕</button>
+    <img id="lightbox-img" src="" alt="Foto ampliada" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+
+  <!-- Scripts (orden importante: configuración -> iconos -> aplicación) -->
+  <script src="regalos/calendario.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

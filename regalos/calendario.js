@@ -1,0 +1,120 @@
+/**
+ * =====================================================================
+ *  CONFIGURACIÓN DEL CALENDARIO DE ADVIENTO (¡EL ÚNICO ARCHIVO QUE EDITAS!)
+ * =====================================================================
+ *
+ *  ¿Cómo agregar un regalo nuevo?
+ *  1. Guarda tu foto o video en la carpeta del día correspondiente,
+ *     por ejemplo:  regalos/dia-02/foto.jpg   o   regalos/dia-05/video.mp4
+ *  2. Busca ese día abajo y llena los campos que quieras usar:
+ *
+ *     - titulo:   (Opcional) Un título bonito para el día.
+ *     - foto:     Ruta a UNA imagen, ej: "regalos/dia-02/foto.jpg"
+ *     - fotos:    Lista de VARIAS imágenes (se verán como galería deslizable):
+ *                 ["regalos/dia-02/1.jpg", "regalos/dia-02/2.jpg"]
+ *     - video:    Ruta a un video (.mp4, .webm o .mov):
+ *                 "regalos/dia-03/video.mp4"
+ *     - frase:    Frase romántica que aparece debajo de la foto o video.
+ *     - carta:    Una carta romántica completa (puedes combinarla con foto o sola):
+ *                 {
+ *                   saludo: "Mi amor,",
+ *                   texto: [
+ *                     "Primer párrafo de tu carta...",
+ *                     "Segundo párrafo de tu carta..."
+ *                   ],
+ *                   firma: "Con todo mi amor ❤️"
+ *                 }
+ *     - cancion:  (Opcional) Un botón para abrir una canción especial en Spotify/YouTube:
+ *                 { titulo: "Nuestra canción", url: "https://..." }
+ *
+ *  💡 Consejo: Si quieres probar cómo se ven los días futuros antes de que lleguen,
+ *     abre la página agregando  ?vista=previa  al final de la dirección.
+ *     Ella solo verá el link normal, donde cada día se desbloquea en su fecha real.
+ */
+
+window.CALENDARIO_CONFIG = {
+  // Año y mes en el que se desbloquean los regalos (12 = Diciembre)
+  anio: 2026,
+  mes: 12,
+
+  // Textos del encabezado (estilo sello navideño)
+  tituloLinea1: "Calendario",
+  tituloPrefijo: "de",
+  tituloLinea2: "Adviento",
+  subtitulo: "24 días de recuerdos, cartas y sorpresas hechas con todo mi amor para ti",
+
+  // Mensaje cuando intenta abrir un día futuro
+  mensajeBloqueado: "¡Paciencia, mi amor! Esta sorpresita todavía está envuelta bajo el árbol.",
+
+  // ===================================================================
+  //  LOS 24 DÍAS DE ADVIENTO (del 1 al 24 de diciembre)
+  // ===================================================================
+  dias: {
+    1: {
+      titulo: "Día 1 • ¡Bienvenida a diciembre!",
+      foto: "regalos/dia-01/foto.jpg",
+      frase: "Te amo, feliz inicio de tu mes favorito"
+    },
+
+    2: {
+      titulo: "Día 2",
+      // Ejemplo de foto con frase:
+      // foto: "regalos/dia-02/foto.jpg",
+      // frase: "Escribe aquí tu frase romántica..."
+    },
+
+    3: {
+      titulo: "Día 3",
+      // Ejemplo de carta romántica:
+      // carta: {
+      //   saludo: "Amor mío,",
+      //   texto: [
+      //     "Aquí puedes escribir el primer párrafo de tu carta...",
+      //     "Y aquí el segundo párrafo."
+      //   ],
+      //   firma: "Siempre tuyo ❤️"
+      // }
+    },
+
+    4: {
+      titulo: "Día 4",
+      // Ejemplo de video:
+      // video: "regalos/dia-04/video.mp4",
+      // frase: "Un momento nuestro que nunca quiero olvidar."
+    },
+
+    5: {
+      titulo: "Día 5",
+      // Ejemplo de varias fotos (carrusel):
+      // fotos: [
+      //   "regalos/dia-05/foto1.jpg",
+      //   "regalos/dia-05/foto2.jpg"
+      // ],
+      // frase: "Algunas de mis fotos favoritas contigo."
+    },
+
+    6: { titulo: "Día 6" },
+    7: { titulo: "Día 7" },
+    8: { titulo: "Día 8" },
+    9: { titulo: "Día 9" },
+    10: { titulo: "Día 10" },
+    11: { titulo: "Día 11" },
+    12: { titulo: "Día 12" },
+    13: { titulo: "Día 13" },
+    14: { titulo: "Día 14" },
+    15: { titulo: "Día 15" },
+    16: { titulo: "Día 16" },
+    17: { titulo: "Día 17" },
+    18: { titulo: "Día 18" },
+    19: { titulo: "Día 19" },
+    20: { titulo: "Día 20" },
+    21: { titulo: "Día 21" },
+    22: { titulo: "Día 22" },
+    23: { titulo: "Día 23" },
+
+    24: {
+      titulo: "Día 24 • ¡Feliz Nochebuena, mi amor!"
+      // Aquí puedes poner la gran sorpresa de Navidad (foto, video, carta y canción)
+    }
+  }
+};
