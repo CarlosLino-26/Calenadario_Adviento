@@ -57,10 +57,9 @@ window.CALENDARIO_CONFIG = {
     },
 
     2: {
-      titulo: "Día 2",
-      // Ejemplo de foto con frase:
-      // foto: "regalos/dia-02/foto.jpg",
-      // frase: "Escribe aquí tu frase romántica..."
+      titulo: "Día 2 • Recuerdos de enero",
+      foto: "regalos/dia-02/foto.jpg",
+      frase: "Un recuerdo hermoso del mes de enero juntitos, que lindo es recordar cada momento a tu ladito"
     },
 
     3: {
