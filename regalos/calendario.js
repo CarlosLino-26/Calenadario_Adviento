@@ -63,16 +63,9 @@ window.CALENDARIO_CONFIG = {
     },
 
     3: {
-      titulo: "Día 3",
-      // Ejemplo de carta romántica:
-      // carta: {
-      //   saludo: "Amor mío,",
-      //   texto: [
-      //     "Aquí puedes escribir el primer párrafo de tu carta...",
-      //     "Y aquí el segundo párrafo."
-      //   ],
-      //   firma: "Siempre tuyo ❤️"
-      // }
+      titulo: "Día 3 • Nuestra primera gran aventura",
+      foto: "regalos/dia-03/foto.jpg",
+      frase: "De febrero hay mucho por recordar, el inicio de nuestra primera gran aventura. Espere al día 4 de su regalo para poder resumir lo maravilloso que fue nuestro viaje"
     },
 
     4: {
