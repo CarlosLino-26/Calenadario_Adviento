@@ -957,21 +957,65 @@ body {
   margin-top: 0;
 }
 
-/* Video romántico */
+/* Video romántico estilo Polaroid cine */
 .video-frame {
-  background: var(--white);
-  padding: 12px;
-  border-radius: 18px;
-  box-shadow: 0 10px 26px rgba(105, 25, 25, 0.13);
-  border: 1px solid rgba(244, 137, 153, 0.28);
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #fff7f9 100%);
+  padding: 14px 14px 20px;
+  border-radius: 22px;
+  box-shadow: 0 14px 32px rgba(130, 26, 28, 0.16);
+  border: 1.5px solid rgba(244, 137, 153, 0.42);
+  text-align: center;
+}
+
+.video-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--pink-soft);
+  color: var(--red);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 137, 153, 0.5);
+  margin-bottom: 12px;
+}
+
+.video-player-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #38161a 0%, #1d0b0d 100%);
+  border: 2px solid rgba(244, 137, 153, 0.32);
+  box-shadow: 0 8px 20px rgba(70, 14, 16, 0.2);
 }
 
 .gift-video {
   width: 100%;
-  max-height: 54vh;
-  border-radius: 12px;
-  background: #1a0d0e;
+  max-height: 58vh;
+  object-fit: contain;
   display: block;
+  margin: 0 auto;
+}
+
+.video-heart-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px auto 4px;
+  color: var(--pink);
+  font-size: 0.9rem;
+}
+
+.video-heart-divider::before,
+.video-heart-divider::after {
+  content: "";
+  width: 44px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--pink), transparent);
 }
 
 /* Carta romántica estilo papelería */

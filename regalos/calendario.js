@@ -69,10 +69,9 @@ window.CALENDARIO_CONFIG = {
     },
 
     4: {
-      titulo: "Día 4",
-      // Ejemplo de video:
-      // video: "regalos/dia-04/video.mp4",
-      // frase: "Un momento nuestro que nunca quiero olvidar."
+      titulo: "Día 4 • Nuestro viaje juntos ✈️",
+      video: "regalos/dia-04/Febmarz.mp4",
+      frase: "Partecita pequeña de lo hermoso que fue conocer un nuevo país juntitos, te amo tanto. Es muy lindo recordarte siempre"
     },
 
     5: {

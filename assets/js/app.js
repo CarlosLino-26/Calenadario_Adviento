@@ -629,15 +629,30 @@
       const videoFrame = document.createElement("div");
       videoFrame.className = "video-frame";
 
+      const ribbon = document.createElement("div");
+      ribbon.className = "video-ribbon";
+      ribbon.textContent = "🎬 Recuerdo en video ♥";
+      videoFrame.appendChild(ribbon);
+
+      const playerWrap = document.createElement("div");
+      playerWrap.className = "video-player-wrap";
+
       const video = document.createElement("video");
       video.className = "gift-video";
-      video.src = gift.video;
+      video.src = gift.video.includes("#") ? gift.video : `${gift.video}#t=0.1`;
       video.controls = true;
       video.playsInline = true;
       video.preload = "metadata";
-      videoFrame.appendChild(video);
+      playerWrap.appendChild(video);
+      videoFrame.appendChild(playerWrap);
 
       if (gift.frase && !phraseRenderedInFrame) {
+        const divider = document.createElement("div");
+        divider.className = "video-heart-divider";
+        divider.setAttribute("aria-hidden", "true");
+        divider.textContent = "♥";
+        videoFrame.appendChild(divider);
+
         const phraseEl = document.createElement("p");
         phraseEl.className = "gift-phrase";
         phraseEl.textContent = `“${gift.frase}”`;
