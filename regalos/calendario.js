@@ -75,13 +75,9 @@ window.CALENDARIO_CONFIG = {
     },
 
     5: {
-      titulo: "Día 5",
-      // Ejemplo de varias fotos (carrusel):
-      // fotos: [
-      //   "regalos/dia-05/foto1.jpg",
-      //   "regalos/dia-05/foto2.jpg"
-      // ],
-      // frase: "Algunas de mis fotos favoritas contigo."
+      titulo: "Día 5 • Recuerdos de nuestras salidas ❤️",
+      foto: "regalos/dia-05/foto.jpg",
+      frase: "Día número 5 y aquí recuerditos de un mes muy bonito, ese 26 no pudimos salir en la noche recuerdo pero qué lindo recordar cada salida contigo. Te amo mucho y no me cansaré de decírtelo. Eres mi vida entera"
     },
 
     6: { titulo: "Día 6" },
