@@ -80,7 +80,11 @@ window.CALENDARIO_CONFIG = {
       frase: "Día número 5 y aquí recuerditos de un mes muy bonito, ese 26 no pudimos salir en la noche recuerdo pero qué lindo recordar cada salida contigo. Te amo mucho y no me cansaré de decírtelo. Eres mi vida entera"
     },
 
-    6: { titulo: "Día 6" },
+    6: {
+      titulo: "Día 6 • Nuestro viajecito a NYC 🗽",
+      video: "regalos/dia-06/nyc.mp4",
+      frase: "Pequeño recuerdo de lo que fue nuestro viajecito a NYC, faltaron muchísimas fotos pero qué lindo es recordar aquel viaje hermoso"
+    },
     7: { titulo: "Día 7" },
     8: { titulo: "Día 8" },
     9: { titulo: "Día 9" },
