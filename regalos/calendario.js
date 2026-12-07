@@ -85,7 +85,11 @@ window.CALENDARIO_CONFIG = {
       video: "regalos/dia-06/nyc.mp4",
       frase: "Pequeño recuerdo de lo que fue nuestro viajecito a NYC, faltaron muchísimas fotos pero qué lindo es recordar aquel viaje hermoso"
     },
-    7: { titulo: "Día 7" },
+    7: {
+      titulo: "Día 7 • Todos los Winnie para ti 🍯",
+      foto: "regalos/dia-07/foto.jpg",
+      frase: "Tu amor por Winnie es tan lindo que quiero darte todos los Winnie del mundo mundial, te amo mi niña"
+    },
     8: { titulo: "Día 8" },
     9: { titulo: "Día 9" },
     10: { titulo: "Día 10" },
