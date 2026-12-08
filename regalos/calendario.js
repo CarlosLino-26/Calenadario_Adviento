@@ -90,7 +90,11 @@ window.CALENDARIO_CONFIG = {
       foto: "regalos/dia-07/foto.jpg",
       frase: "Tu amor por Winnie es tan lindo que quiero darte todos los Winnie del mundo mundial, te amo mi niña"
     },
-    8: { titulo: "Día 8" },
+    8: {
+      titulo: "Día 8 • Un lugar hermoso juntos ✨",
+      video: "regalos/dia-08/mejor-videito.mp4",
+      frase: "Qué buen momento para recordar este hermoso momento de cuando visitamos este hermoso lugar, que no dejen de faltar conocer los mejores lugares del mundo juntos"
+    },
     9: { titulo: "Día 9" },
     10: { titulo: "Día 10" },
     11: { titulo: "Día 11" },
