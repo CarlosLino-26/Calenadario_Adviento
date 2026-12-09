@@ -95,7 +95,11 @@ window.CALENDARIO_CONFIG = {
       video: "regalos/dia-08/mejor-videito.mp4",
       frase: "Qué buen momento para recordar este hermoso momento de cuando visitamos este hermoso lugar, que no dejen de faltar conocer los mejores lugares del mundo juntos"
     },
-    9: { titulo: "Día 9" },
+    9: {
+      titulo: "Día 9 • De vuelta juntos ❤️",
+      foto: "regalos/dia-09/foto.jpg",
+      frase: "Primeras saliditas juntos luego de regresar al país, te amo"
+    },
     10: { titulo: "Día 10" },
     11: { titulo: "Día 11" },
     12: { titulo: "Día 12" },
