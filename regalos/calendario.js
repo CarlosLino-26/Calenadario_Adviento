@@ -100,7 +100,11 @@ window.CALENDARIO_CONFIG = {
       foto: "regalos/dia-09/foto.jpg",
       frase: "Primeras saliditas juntos luego de regresar al país, te amo"
     },
-    10: { titulo: "Día 10" },
+    10: {
+      titulo: "Día 10 • Primer viajecito en familia 🏖️",
+      foto: "regalos/dia-10/foto.jpg",
+      frase: "Primer viajecito con su familia, te amo mucho corazón"
+    },
     11: { titulo: "Día 11" },
     12: { titulo: "Día 12" },
     13: { titulo: "Día 13" },
