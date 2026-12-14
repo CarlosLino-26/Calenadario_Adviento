@@ -110,7 +110,11 @@ window.CALENDARIO_CONFIG = {
       foto: "regalos/dia-11/foto.jpg",
       frase: "Más viajecitos hermosos juntos para recordar, te amo muchísimo. Que no nos falten nunca nunca los viajes lindos juntos"
     },
-    12: { titulo: "Día 12" },
+    12: {
+      titulo: "Día 12 • Primera boda y primer concierto 🎶",
+      foto: "regalos/dia-12/foto.jpg",
+      frase: "Primera boda y primer concierto juntitos, que se vengan muchísimos más"
+    },
     13: { titulo: "Día 13" },
     14: { titulo: "Día 14" },
     15: { titulo: "Día 15" },
