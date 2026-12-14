@@ -120,7 +120,14 @@ window.CALENDARIO_CONFIG = {
       video: "regalos/dia-13/aniversario.mp4",
       frase: "El gran recuerdo de nuestro viaje de aniversario, fue tan hermoso que me emociona hacer este video y recordar tan lindo momento"
     },
-    14: { titulo: "Día 14" },
+    14: {
+      titulo: "Día 14 • Cupón de amor para ti 🎟️❤️",
+      fotos: [
+        "regalos/dia-14/cupon.jpg",
+        "regalos/dia-14/foto.jpg"
+      ],
+      frase: "Nunca dejes de ser ese apoyo tan lindo en mi vida"
+    },
     15: { titulo: "Día 15" },
     16: { titulo: "Día 16" },
     17: { titulo: "Día 17" },
