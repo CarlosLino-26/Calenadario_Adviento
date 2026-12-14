@@ -115,7 +115,11 @@ window.CALENDARIO_CONFIG = {
       foto: "regalos/dia-12/foto.jpg",
       frase: "Primera boda y primer concierto juntitos, que se vengan muchísimos más"
     },
-    13: { titulo: "Día 13" },
+    13: {
+      titulo: "Día 13 • Nuestro viaje de aniversario ❤️",
+      video: "regalos/dia-13/aniversario.mp4",
+      frase: "El gran recuerdo de nuestro viaje de aniversario, fue tan hermoso que me emociona hacer este video y recordar tan lindo momento"
+    },
     14: { titulo: "Día 14" },
     15: { titulo: "Día 15" },
     16: { titulo: "Día 16" },
