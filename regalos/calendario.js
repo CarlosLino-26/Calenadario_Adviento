@@ -128,7 +128,11 @@ window.CALENDARIO_CONFIG = {
       ],
       frase: "Nunca dejes de ser ese apoyo tan lindo en mi vida"
     },
-    15: { titulo: "Día 15" },
+    15: {
+      titulo: "Día 15 • Al infinito y más allá 🚀",
+      foto: "regalos/dia-15/foto.jpg",
+      frase: "Que siempre viajemos juntos al infinito y más allá"
+    },
     16: { titulo: "Día 16" },
     17: { titulo: "Día 17" },
     18: { titulo: "Día 18" },
