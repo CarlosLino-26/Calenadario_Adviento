@@ -133,7 +133,19 @@ window.CALENDARIO_CONFIG = {
       foto: "regalos/dia-15/foto.jpg",
       frase: "Que siempre viajemos juntos al infinito y más allá"
     },
-    16: { titulo: "Día 16" },
+    16: {
+      titulo: "Día 16 • Una cartita para ti 💌🎄",
+      foto: "regalos/dia-16/foto.jpg",
+      carta: {
+        saludo: "Mi amor,",
+        texto: [
+          "Que nada ni nadie nos quite el espíritu navideño; por más que pasemos cositas malas, busquemos siempre la manera de solucionarlo juntos.",
+          "Ahora sé que de mí depende muchísimo. Probablemente esté fallando en algo que no debería fallar, y lo malo para ambos es que no lo he notado como tal; sin embargo, siempre voy a poner como prioridad tus sentimientos y voy a enfocarme muchísimo en hacer que no te sientas mal ni incómoda conmigo.",
+          "Te amo y no quiero perderte por nada del mundo. Recuerda siempre que no hay nada más lindo que amarte y sentir que me amas."
+        ],
+        firma: "Att: tu novio tontito a veces ❤️"
+      }
+    },
     17: { titulo: "Día 17" },
     18: { titulo: "Día 18" },
     19: { titulo: "Día 19" },
