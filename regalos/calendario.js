@@ -146,7 +146,11 @@ window.CALENDARIO_CONFIG = {
         firma: "Att: tu novio tontito a veces ❤️"
       }
     },
-    17: { titulo: "Día 17" },
+    17: {
+      titulo: "Día 17 • Te amo 3 millones 💚",
+      foto: "regalos/dia-17/foto.jpg",
+      frase: "Nunca dejes de amarme, quererme y consentirme en todos los universos posibles, no permitamos que ningún mal nos haga separarnos. Estoy totalmente agradecido por hacer de este estreno un día tan especial, te amo 3 millones y en ningún universo dejes de amarme preciosa 💚"
+    },
     18: { titulo: "Día 18" },
     19: { titulo: "Día 19" },
     20: { titulo: "Día 20" },
