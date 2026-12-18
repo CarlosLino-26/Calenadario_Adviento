@@ -151,7 +151,14 @@ window.CALENDARIO_CONFIG = {
       foto: "regalos/dia-17/foto.jpg",
       frase: "Nunca dejes de amarme, quererme y consentirme en todos los universos posibles, no permitamos que ningún mal nos haga separarnos. Estoy totalmente agradecido por hacer de este estreno un día tan especial, te amo 3 millones y en ningún universo dejes de amarme preciosa 💚"
     },
-    18: { titulo: "Día 18" },
+    18: {
+      titulo: "Día 18 • Cupón de rollos de canela 🥐🎟️",
+      fotos: [
+        "regalos/dia-18/cupon.jpg",
+        "regalos/dia-18/foto.jpg"
+      ],
+      frase: "Ya falta poco para Navidad y lo lindo de este pequeño detalle es que me hace recordar por fotos los diferentes momentos lindos que hemos tenido. No nos dejemos perder por nada del mundo."
+    },
     19: { titulo: "Día 19" },
     20: { titulo: "Día 20" },
     21: { titulo: "Día 21" },
