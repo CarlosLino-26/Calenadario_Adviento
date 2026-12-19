@@ -159,7 +159,11 @@ window.CALENDARIO_CONFIG = {
       ],
       frase: "Ya falta poco para Navidad y lo lindo de este pequeño detalle es que me hace recordar por fotos los diferentes momentos lindos que hemos tenido. No nos dejemos perder por nada del mundo."
     },
-    19: { titulo: "Día 19" },
+    19: {
+      titulo: "Día 19 • Nuestros dibujitos a mano 💌",
+      foto: "regalos/dia-19/foto.jpg",
+      frase: "Tú haces buenos mis días ♥"
+    },
     20: { titulo: "Día 20" },
     21: { titulo: "Día 21" },
     22: { titulo: "Día 22" },
