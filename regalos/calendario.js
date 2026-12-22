@@ -174,7 +174,22 @@ window.CALENDARIO_CONFIG = {
         url: "https://open.spotify.com/playlist/6F5yvE3Wn3SXmKWWK5gGff"
       }
     },
-    21: { titulo: "Día 21" },
+    21: {
+      titulo: "Día 21 • Nuestra lista de deseos ✨",
+      frase: "Todo lo que sueño vivir contigo... y espacio abierto para que agregues todos los planes lindos que quieras cumplir juntos ❤️",
+      checklist: {
+        encabezado: "Metas y sueños juntos ✨",
+        placeholder: "Agrega aquí una idea o deseo juntos...",
+        items: [
+          "🗺️ Viajar por el país",
+          "✈️ Salir del país",
+          "🏡 Conocer pueblitos",
+          "🍽️ Conocer restaurantes nuevos",
+          "🥩 Conocer restaurantes de asados",
+          "🎬 Ir al cine una vez por mes"
+        ]
+      }
+    },
     22: { titulo: "Día 22" },
     23: { titulo: "Día 23" },
 

@@ -110,6 +110,7 @@
       (Array.isArray(gift.fotos) && gift.fotos.length > 0) ||
       gift.video ||
       gift.spotifyEmbed ||
+      gift.checklist ||
       (gift.carta && (gift.carta.saludo || (gift.carta.texto && gift.carta.texto.length))) ||
       gift.frase
     );
@@ -707,6 +708,11 @@
       dom.giftContent.appendChild(paper);
     }
 
+    // 4.5) Lista de deseos interactiva (módulo independiente por día)
+    if (gift.checklist && Array.isArray(gift.checklist.items)) {
+      renderInteractiveChecklist(day, gift.checklist);
+    }
+
     // 5) Reproductor de Spotify incrustado opcional
     if (gift.spotifyEmbed) {
       const spWrap = document.createElement("div");
@@ -738,6 +744,210 @@
       link.textContent = `🎵 ${gift.cancion.titulo || "Escuchar nuestra canción"}`;
       dom.giftContent.appendChild(link);
     }
+  }
+
+  // --- Módulo independiente: Lista de deseos interactiva ---
+  function renderInteractiveChecklist(day, cfg) {
+    const storeKey = `adviento_checklist_${config.anio}_dia_${day}`;
+
+    function loadChecklistState() {
+      try {
+        const raw = localStorage.getItem(storeKey);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          checked: Array.isArray(parsed.checked) ? parsed.checked : [],
+          custom: Array.isArray(parsed.custom) ? parsed.custom : []
+        };
+      } catch {
+        return { checked: [], custom: [] };
+      }
+    }
+
+    function saveChecklistState(data) {
+      try {
+        localStorage.setItem(storeKey, JSON.stringify(data));
+      } catch {
+        // Ignorar si localStorage no está disponible
+      }
+    }
+
+    const clState = loadChecklistState();
+
+    const card = document.createElement("section");
+    card.className = "checklist-card";
+    card.setAttribute("aria-label", cfg.encabezado || "Lista de deseos");
+
+    const top = document.createElement("div");
+    top.className = "checklist-top";
+
+    const heading = document.createElement("h3");
+    heading.className = "checklist-heading";
+    heading.textContent = cfg.encabezado || "Lista de deseos ✨";
+
+    const counter = document.createElement("span");
+    counter.className = "checklist-counter";
+
+    top.append(heading, counter);
+
+    const track = document.createElement("div");
+    track.className = "checklist-progress-track";
+    const fill = document.createElement("div");
+    fill.className = "checklist-progress-fill";
+    track.appendChild(fill);
+
+    const listEl = document.createElement("ul");
+    listEl.className = "checklist-items";
+
+    const form = document.createElement("form");
+    form.className = "checklist-add-form";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "checklist-input";
+    input.maxLength = 90;
+    input.placeholder = cfg.placeholder || "Agrega una nueva idea juntos...";
+    input.setAttribute("aria-label", "Agregar una nueva idea a la lista");
+
+    const addBtn = document.createElement("button");
+    addBtn.type = "submit";
+    addBtn.className = "checklist-add-btn";
+    addBtn.textContent = "+ Agregar";
+
+    form.append(input, addBtn);
+
+    const footerBar = document.createElement("div");
+    footerBar.className = "checklist-footer-bar";
+
+    const note = document.createElement("span");
+    note.className = "checklist-note";
+    note.textContent = "Se guarda automáticamente en tu dispositivo ♥";
+
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "checklist-copy-btn";
+    copyBtn.textContent = "💌 Copiar lista";
+
+    footerBar.append(note, copyBtn);
+
+    card.append(top, track, listEl, form, footerBar);
+    dom.giftContent.appendChild(card);
+
+    function getAllEntries() {
+      const base = cfg.items.map((text, idx) => ({
+        id: `base_${idx}`,
+        text,
+        isCustom: false
+      }));
+      const custom = clState.custom.map((item) => ({
+        id: item.id,
+        text: item.text,
+        isCustom: true
+      }));
+      return [...base, ...custom];
+    }
+
+    function renderItems() {
+      const entries = getAllEntries();
+      const checkedSet = new Set(clState.checked);
+      const validCheckedCount = entries.filter((e) => checkedSet.has(e.id)).length;
+
+      counter.textContent = `${validCheckedCount} / ${entries.length} cumplidos ♥`;
+      fill.style.width = entries.length ? `${(validCheckedCount / entries.length) * 100}%` : "0%";
+
+      listEl.innerHTML = "";
+      entries.forEach((entry) => {
+        const isChecked = checkedSet.has(entry.id);
+        const li = document.createElement("li");
+        li.className = `checklist-item${isChecked ? " is-checked" : ""}`;
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "checklist-toggle";
+        toggleBtn.setAttribute("aria-pressed", String(isChecked));
+
+        const box = document.createElement("span");
+        box.className = "checklist-box";
+        box.textContent = isChecked ? "✓" : "";
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "checklist-text";
+        textSpan.textContent = entry.text;
+
+        if (entry.isCustom) {
+          const tag = document.createElement("span");
+          tag.className = "checklist-custom-tag";
+          tag.textContent = "Tu idea";
+          textSpan.appendChild(tag);
+        }
+
+        toggleBtn.append(box, textSpan);
+        toggleBtn.addEventListener("click", () => {
+          const idx = clState.checked.indexOf(entry.id);
+          if (idx === -1) {
+            clState.checked.push(entry.id);
+            playChime("heart");
+            launchConfetti(26);
+          } else {
+            clState.checked.splice(idx, 1);
+          }
+          saveChecklistState(clState);
+          renderItems();
+        });
+
+        li.appendChild(toggleBtn);
+
+        if (entry.isCustom) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "checklist-remove-btn";
+          delBtn.title = "Quitar esta idea";
+          delBtn.setAttribute("aria-label", `Quitar ${entry.text}`);
+          delBtn.textContent = "✕";
+          delBtn.addEventListener("click", () => {
+            clState.custom = clState.custom.filter((c) => c.id !== entry.id);
+            clState.checked = clState.checked.filter((id) => id !== entry.id);
+            saveChecklistState(clState);
+            renderItems();
+          });
+          li.appendChild(delBtn);
+        }
+
+        listEl.appendChild(li);
+      });
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = input.value.trim();
+      if (!val) return;
+      clState.custom.push({
+        id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        text: val
+      });
+      saveChecklistState(clState);
+      input.value = "";
+      playChime("heart");
+      renderItems();
+      showToast("✨ ¡Idea agregada a nuestra lista de deseos!");
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const entries = getAllEntries();
+      const checkedSet = new Set(clState.checked);
+      const lines = [
+        "✨ Nuestra Lista de Deseos ❤️",
+        ...entries.map((e) => `${checkedSet.has(e.id) ? "✅" : "⬜"} ${e.text}`)
+      ];
+      const textOut = lines.join("\n");
+      try {
+        await navigator.clipboard.writeText(textOut);
+        showToast("💌 ¡Lista copiada! Ya puedes pegarla y enviármela por WhatsApp ❤️");
+      } catch {
+        showToast("Tu lista quedó guardada aquí mismo ♥");
+      }
+    });
+
+    renderItems();
   }
 
   function updateModalNavButtons() {
@@ -797,9 +1007,11 @@
             ? "🎁"
             : gift.video
               ? "🎬"
-              : gift.carta
-                ? "💌"
-                : "✨";
+              : gift.checklist
+                ? "✅"
+                : gift.carta
+                  ? "💌"
+                  : "✨";
           card.appendChild(placeholder);
         }
 
