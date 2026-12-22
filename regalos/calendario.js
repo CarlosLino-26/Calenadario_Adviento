@@ -164,7 +164,16 @@ window.CALENDARIO_CONFIG = {
       foto: "regalos/dia-19/foto.jpg",
       frase: "Tú haces buenos mis días ♥"
     },
-    20: { titulo: "Día 20" },
+    20: {
+      titulo: "Día 20 • Nuestra playlist: Para mi bonita 🎶🏮",
+      foto: "regalos/dia-20/foto.jpg",
+      frase: "Creé esta playlist al poquito tiempo de hacernos novios y esta fue una de nuestras primeras fotitos. Hoy sigo viendo en ti la luz cada día, te amo mi bonita ✨❤️",
+      spotifyEmbed: "https://open.spotify.com/embed/playlist/6F5yvE3Wn3SXmKWWK5gGff?utm_source=generator&theme=0",
+      cancion: {
+        titulo: "Abrir playlist completa en Spotify",
+        url: "https://open.spotify.com/playlist/6F5yvE3Wn3SXmKWWK5gGff"
+      }
+    },
     21: { titulo: "Día 21" },
     22: { titulo: "Día 22" },
     23: { titulo: "Día 23" },

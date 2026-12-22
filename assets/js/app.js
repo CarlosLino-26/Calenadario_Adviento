@@ -109,6 +109,7 @@
       gift.foto ||
       (Array.isArray(gift.fotos) && gift.fotos.length > 0) ||
       gift.video ||
+      gift.spotifyEmbed ||
       (gift.carta && (gift.carta.saludo || (gift.carta.texto && gift.carta.texto.length))) ||
       gift.frase
     );
@@ -706,7 +707,28 @@
       dom.giftContent.appendChild(paper);
     }
 
-    // 5) Canción especial opcional
+    // 5) Reproductor de Spotify incrustado opcional
+    if (gift.spotifyEmbed) {
+      const spWrap = document.createElement("div");
+      spWrap.className = "spotify-embed-wrap";
+
+      const spLabel = document.createElement("p");
+      spLabel.className = "spotify-embed-label";
+      spLabel.textContent = "🎧 Dale Play para recordar nuestras canciones:";
+      spWrap.appendChild(spLabel);
+
+      const iframe = document.createElement("iframe");
+      iframe.className = "spotify-embed-iframe";
+      iframe.src = gift.spotifyEmbed;
+      iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+      iframe.loading = "lazy";
+      iframe.title = "Playlist de Spotify";
+      spWrap.appendChild(iframe);
+
+      dom.giftContent.appendChild(spWrap);
+    }
+
+    // 6) Canción especial opcional
     if (gift.cancion && gift.cancion.url) {
       const link = document.createElement("a");
       link.className = "song-link";

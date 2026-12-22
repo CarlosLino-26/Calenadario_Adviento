@@ -1060,6 +1060,31 @@ body {
   margin-top: 12px;
 }
 
+/* Reproductor de Spotify incrustado */
+.spotify-embed-wrap {
+  background: var(--white);
+  padding: 12px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(244, 137, 153, 0.35);
+  box-shadow: 0 10px 24px rgba(105, 25, 25, 0.1);
+}
+
+.spotify-embed-label {
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--red-dark);
+  margin-bottom: 10px;
+}
+
+.spotify-embed-iframe {
+  width: 100%;
+  height: 352px;
+  border: none;
+  border-radius: 14px;
+  display: block;
+}
+
 /* Botón opcional de canción */
 .song-link {
   display: inline-flex;
