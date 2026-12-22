@@ -1298,6 +1298,114 @@ body {
   transform: translateY(-1px);
 }
 
+/* Tarjeta interactiva bonita "Toca aquí" para TikTok (módulo independiente) */
+.tiktok-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  text-decoration: none;
+  padding: 28px 22px 24px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(244, 137, 153, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 84% 82%, rgba(201, 36, 24, 0.34) 0%, transparent 48%),
+    linear-gradient(145deg, #2b1117 0%, #4a1621 52%, #241016 100%);
+  border: 2px solid rgba(244, 137, 153, 0.55);
+  box-shadow: 0 16px 36px rgba(85, 16, 24, 0.28);
+  color: var(--white);
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+
+.tiktok-card::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 62%
+  );
+  transform: translateX(-110%) rotate(10deg);
+  animation: shimmerSweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.tiktok-card:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 22px 44px rgba(120, 20, 30, 0.36);
+}
+
+.tiktok-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(244, 137, 153, 0.5);
+  color: var(--pink-light);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tiktok-play-ring {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), var(--red));
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 10px rgba(244, 137, 153, 0.18), 0 12px 26px rgba(201, 36, 24, 0.45);
+  animation: pulseHeart 1.9s ease-in-out infinite;
+}
+
+.tiktok-play-icon {
+  font-size: 1.9rem;
+  line-height: 1;
+  margin-left: 5px;
+  color: var(--white);
+}
+
+.tiktok-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3.8vw, 1.55rem);
+  color: var(--white);
+  line-height: 1.25;
+}
+
+.tiktok-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #ffffff 0%, #ffe8ec 100%);
+  color: var(--red-dark);
+  font-weight: 800;
+  font-size: 0.98rem;
+  padding: 12px 24px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  transition: transform 0.18s ease;
+}
+
+.tiktok-card:hover .tiktok-cta {
+  transform: scale(1.05);
+}
+
+.tiktok-hint {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 232, 236, 0.82);
+}
+
 /* Reproductor de Spotify incrustado */
 .spotify-embed-wrap {
   background: var(--white);

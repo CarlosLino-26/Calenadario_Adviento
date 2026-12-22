@@ -190,7 +190,17 @@ window.CALENDARIO_CONFIG = {
         ]
       }
     },
-    22: { titulo: "Día 22" },
+    22: {
+      titulo: "Día 22 • Nuestro multiverso Marvel 🎬❤️",
+      tiktok: {
+        url: "https://vt.tiktok.com/ZSG7beR5H/",
+        etiqueta: "🎬 Estreno especial • TikTok",
+        titulo: "Te preparé este TikTok con todo mi corazón ❤️",
+        boton: "▶ Toca aquí para verlo ✨",
+        subtitulo: "Se abrirá directo en tu app de TikTok"
+      },
+      frase: "Muchísimas gracias corazón hermoso por permitirte ser parte de este multiverso de Marvel y de superhéroes y por hacerme el hombre más feliz con cada estreno que llega, amo cómo haces que cada película de Marvel sea más especial que la anterior, te amo y mi corazoncito está sumamente agradecido con todo lo que me brindas"
+    },
     23: { titulo: "Día 23" },
 
     24: {

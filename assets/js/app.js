@@ -111,6 +111,7 @@
       gift.video ||
       gift.spotifyEmbed ||
       gift.checklist ||
+      gift.tiktok ||
       (gift.carta && (gift.carta.saludo || (gift.carta.texto && gift.carta.texto.length))) ||
       gift.frase
     );
@@ -665,6 +666,47 @@
       dom.giftContent.appendChild(videoFrame);
     }
 
+    // 2.5) Tarjeta interactiva bonita para TikTok (se abre en la app)
+    if (gift.tiktok && gift.tiktok.url) {
+      const tkCard = document.createElement("a");
+      tkCard.className = "tiktok-card";
+      tkCard.href = gift.tiktok.url;
+      tkCard.target = "_blank";
+      tkCard.rel = "noopener noreferrer";
+
+      const badge = document.createElement("span");
+      badge.className = "tiktok-badge";
+      badge.textContent = gift.tiktok.etiqueta || "🎬 Sorpresa especial • TikTok";
+
+      const ring = document.createElement("div");
+      ring.className = "tiktok-play-ring";
+      ring.setAttribute("aria-hidden", "true");
+      const playIcon = document.createElement("span");
+      playIcon.className = "tiktok-play-icon";
+      playIcon.textContent = "▶";
+      ring.appendChild(playIcon);
+
+      const title = document.createElement("h3");
+      title.className = "tiktok-title";
+      title.textContent = gift.tiktok.titulo || "Tengo un TikTok muy especial para ti ❤️";
+
+      const cta = document.createElement("span");
+      cta.className = "tiktok-cta";
+      cta.textContent = gift.tiktok.boton || "✨ Toca aquí para verlo ✨";
+
+      const hint = document.createElement("span");
+      hint.className = "tiktok-hint";
+      hint.textContent = gift.tiktok.subtitulo || "Se abrirá directo en tu app de TikTok 🎵";
+
+      tkCard.append(badge, ring, title, cta, hint);
+      tkCard.addEventListener("click", () => {
+        playChime("heart");
+        launchConfetti(35);
+      });
+
+      dom.giftContent.appendChild(tkCard);
+    }
+
     // 3) Frase suelta (si no hubo foto ni video)
     if (gift.frase && !phraseRenderedInFrame) {
       const phraseOnly = document.createElement("p");
@@ -1005,7 +1047,7 @@
           placeholder.className = "album-thumb";
           placeholder.textContent = !opened
             ? "🎁"
-            : gift.video
+            : gift.video || gift.tiktok
               ? "🎬"
               : gift.checklist
                 ? "✅"
