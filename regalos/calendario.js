@@ -201,7 +201,11 @@ window.CALENDARIO_CONFIG = {
       },
       frase: "Muchísimas gracias corazón hermoso por permitirte ser parte de este multiverso de Marvel y de superhéroes y por hacerme el hombre más feliz con cada estreno que llega, amo cómo haces que cada película de Marvel sea más especial que la anterior, te amo y mi corazoncito está sumamente agradecido con todo lo que me brindas"
     },
-    23: { titulo: "Día 23" },
+    23: {
+      titulo: "Día 23 • ¡Tu regalo va en camino! 🎁🎄",
+      foto: "regalos/dia-23/foto.jpg",
+      frase: "Para el día de hoy la sorpresa es presencial, el regalo va en camino a casa y llegará pronto. Espero hacerte muy feliz con el regalito navideño ❤️"
+    },
 
     24: {
       titulo: "Día 24 • ¡Feliz Nochebuena, mi amor!"
