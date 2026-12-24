@@ -529,7 +529,12 @@
     renderGiftContent(day);
 
     playChime("open");
-    launchConfetti(85);
+    if (day === TOTAL_DAYS) {
+      launchConfetti(140);
+      setTimeout(() => launchConfetti(95), 480);
+    } else {
+      launchConfetti(85);
+    }
     renderCalendarGrid();
     updateStatusBar();
   }

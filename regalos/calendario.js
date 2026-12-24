@@ -208,8 +208,19 @@ window.CALENDARIO_CONFIG = {
     },
 
     24: {
-      titulo: "Día 24 • ¡Feliz Nochebuena, mi amor!"
-      // Aquí puedes poner la gran sorpresa de Navidad (foto, video, carta y canción)
+      titulo: "Día 24 • ¡Feliz Nochebuena, mi niña! 🎄❤️",
+      foto: "regalos/dia-24/foto.jpg",
+      frase: "Nuestro 2026 en una tira de recuerdos... y mi mayor regalo siempre eres tú ✨",
+      carta: {
+        saludo: "Feliz Nochebuena, mi niña ❤️",
+        texto: [
+          "Mi mayor regalo es tenerte y siempre lo ha sido. Me siento muy feliz y orgulloso de ser la persona que te acompaña cada día y puede ver tus logros.",
+          "Me gustas mucho y me encanta tu compañía; me encantas tú, me encanta tu esencia, tu vibra, ese amor inmenso que tienes para darle al mundo entero y, a pesar de todo, no dejaré de amarte de la forma tan hermosa en que te amo. Doy todo lo que pueda y lo que no para que seas feliz.",
+          "Te amo, te amo todos los días, a todas horas y en cada momento que implique estar contigo. Te amo enojada, te amo resentida, te amo engreída, te amo mimada; te amo hoy, te amé ayer y te amaré todos mis días si Diosito me lo permite.",
+          "Te amo muchísimo, mi niña."
+        ],
+        firma: "Feliz Navidad • Tuyo por siempre ❤️🎄"
+      }
     }
   }
 };
